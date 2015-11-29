@@ -1,4 +1,6 @@
-## List
+## eList
+The `eList` class represents everyday List class and comes bundled with the general List methods.
+
 create an empty eList object
 ```javascript
 var list = new eList();
