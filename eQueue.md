@@ -10,7 +10,7 @@ add elements to eQueue
 queue.put(5); // element is added to the end of the queue
 queue.put(1); // element is added to the end of the queue
 
-// returns new list size when successful, -1 when error occurs
+// returns new queue size when successful, -1 when error occurs
 ```
 reading elements from eQueue
 ```javascript
