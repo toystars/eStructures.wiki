@@ -7,8 +7,8 @@ var stack = new eStack();
 ```
 add elements to eStack
 ```javascript
-stack.put(5); // element is added to the end of the stack
-stack.put(1); // element is added to the end of the stack
+stack.put(5); // element is added to the top of the stack
+stack.put(1); // element is added to the top of the stack
 
 // returns new stack size when successful, -1 when error occurs
 ```
