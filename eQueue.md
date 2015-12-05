@@ -34,7 +34,7 @@ var iterator = queue.getIterator();
 iterator.iterate(function(element) {
     // your code here...
 });
-
+```
 toArray
 ```javascript
 /* toArray()
