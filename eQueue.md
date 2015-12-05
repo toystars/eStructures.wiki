@@ -27,6 +27,13 @@ clearing eQueue
 // clears the queue
 queue.clear();
 ```
+iterating through eQueue
+```javascript
+// loop through queue using iterator object
+var iterator = queue.getIterator();
+iterator.iterate(function(element) {
+    // your code here...
+});
 
 toArray
 ```javascript
