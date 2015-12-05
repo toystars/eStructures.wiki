@@ -27,6 +27,13 @@ clearing eStack
 // clears the stack
 stack.clear();
 ```
+checking eStack empty status
+```javascript
+// check if eStack is empty
+stack.isEmpty();
+
+// returns true if empty, false if otherwise
+```
 
 toArray
 ```javascript
