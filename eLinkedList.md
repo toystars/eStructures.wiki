@@ -26,6 +26,7 @@ looping through eLinkedList
 eLinkedList.iterate(function(data, position) {
     // your code here...
 });
+```
 
 retrieving data from eLinkedList using position
 ```javascript
