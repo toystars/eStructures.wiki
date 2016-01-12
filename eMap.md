@@ -3,6 +3,10 @@ The `eMap` class represents everyday Map class and comes bundled with the genera
 
 create an empty eMap object
 ```javascript
+var eStruct = require('e-structures');
+var map = new eStruct.eMap();
+
+// for browser, after pointing to the dist/eStructures.min.js file, all data structures are available globally
 var map = new eMap();
 ```
 
