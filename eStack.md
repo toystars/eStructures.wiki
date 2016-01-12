@@ -3,6 +3,11 @@ The `eStack` class represents everyday stack class and comes bundled with the ge
 
 create an empty eStack object
 ```javascript
+// for node
+var eStruct = require('e-structures');
+var stack = new eStruct.eStack();
+
+// for browser, after pointing to the dist/eStructures.min.js file, all data structures are available globally
 var stack = new eStack();
 ```
 add elements to eStack
