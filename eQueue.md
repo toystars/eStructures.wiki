@@ -3,6 +3,10 @@ The `eQueue` class represents everyday Queue class and comes bundled with the ge
 
 create an empty eQueue object
 ```javascript
+var eStruct = require('e-structures');
+var queue = new eStruct.eQueue();
+
+// for browser, after pointing to the dist/eStructures.min.js file, all data structures are available globally
 var queue = new eQueue();
 ```
 add elements to eQueue
