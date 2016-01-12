@@ -3,6 +3,12 @@ The `eList` class represents everyday List class and comes bundled with the gene
 
 create an empty eList object
 ```javascript
+
+// for node
+var eStruct = require('e-structures');
+var list = new eStruct.eList();
+
+// for browser, after pointing to the dist/eStructures.min.js file, all data structures are available globally
 var list = new eList();
 ```
 add elements to eList
