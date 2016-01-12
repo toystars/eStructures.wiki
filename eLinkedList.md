@@ -3,6 +3,11 @@ The `eLinkedList` class represents everyday LinkedList class and comes bundled w
 
 create an empty eLinkedList object
 ```javascript
+// for node
+var eStruct = require('e-structures');
+var linkedList = new eStruct.eLinkedList();
+
+// for browser, after pointing to the dist/eStructures.min.js file, all data structures are available globally
 var linkedList = new eLinkedList();
 ```
 
