@@ -3,9 +3,14 @@ The `ePriorityQueue` class represents everyday Priority Queue class and comes bu
 
 create an empty ePriorityQueue object
 ```javascript
+// for node
+var eStruct = require('e-structures');
+var queue = new eStruct.ePriorityQueue();
+
+// for browser, after pointing to the dist/eStructures.min.js file, all data structures are available globally
 var queue = new ePriorityQueue();
 ```
-create an empty ePriorityQueue object with a custom sorting function
+create an empty ePriorityQueue object with a custom sorting function, same pattern for node and browser
 ```javascript
 var queue = new ePriorityQueue(function (a, b) {
 
