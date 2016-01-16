@@ -165,6 +165,17 @@ var set = new eSet([5, 'eStructures', 14]);
 set.remove('eStructures'); // returns 'eStructures'
 ```
 
+toggle element state in set
+```javascript
+/* toggle(element);
+ * remove element from set if it exists, adds it if not, return false if error occurs
+ */
+var set = new eSet([5, 'eStructures', 14]);
+set.toggle('eStructures'); // removes 'eStructures' from set
+set.toggle({name: 'library'}) // adds {name: 'library'} to set
+```
+
+
 iterate over set elements
 ```javascript
 /* forEach(callBack);
@@ -176,13 +187,49 @@ set.forEach(function (element, index, collection) {
 });
 ```
 
+reset set to initial state
+```javascript
+/* clear();
+ */
+var set = new eSet([5, 'eStructures', 14]);
+set.clear();
+set.size(); // now returns 0
+```
+
 ### If set is to be used as a mathematical set, the following methods are available
 
-iterate over set elements
+check if set is a mathematical set
 ```javascript
 /* isMaths();
  * returns true or false if set contains only numbers
  */
 var set = new eSet([5, 'eStructures', 14]);
 set.isMaths(); // returns false
+```
+
+get maximum value in set
+```javascript
+/* max();
+ * returns highest value, undefined if error occurs
+ */
+var set = new eSet([5, 10, 3, 45, 22]);
+set.max(); // returns 45
+```
+
+get minimum value in set
+```javascript
+/* min();
+ * returns lowest value, undefined if error occurs
+ */
+var set = new eSet([5, 10, 3, 45, 22]);
+set.min(); // returns 3
+```
+
+get mean value in set
+```javascript
+/* average();
+ * returns mean of set, undefined if error occurs
+ */
+var set = new eSet([2, 8, 5]);
+set.average(); // returns 5
 ```
