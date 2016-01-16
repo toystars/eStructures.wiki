@@ -1,93 +1,115 @@
 ## eSet
-The `eSet` class represents everyday set class and comes bundled with the general Set methods.
+The `eSet` class represents everyday set class (no duplicating values allowed) and comes bundled with the general Set methods.
 
 create an empty eList object
 ```javascript
 
 // for node
 var eStruct = require('e-structures');
-var list = new eStruct.eList();
+var set = new eStruct.eSet();
 
 // for browser, after pointing to the dist/eStructures.min.js file, all data structures are available globally
-var list = new eList();
-```
-add elements to eList
-```javascript
-list.add(5); // element is added to the end of list
-list.add(1, 'eStructures'); // element is added to the specified index and other elements pushed further
-list.add({name: 'library', valid: true});
+var set = new eSet();
 
-// returns new list size when successful, -1 when error occurs
+/**
+  * alternative constructor that takes either an array or other eSet object
+  * duplicated values are ignored
+ */
+var set = new eSet([1, 3, 3, 5]); // set contains [1, 3, 5]
+var anotherSet = new eSet(set); // set contains [1, 3, 5]
 ```
-looping through eList
-```javascript
-// loop through list using iterator object
-var iterator = list.getIterator();
-iterator.iterate(function(element, index) {
-    // your code here...
-});
 
+add elements to eSet
+```javascript
+/* add();
+ * returns true if successful, false if error occurs
+ */
+set.add(5); // returns true
+set.add('eStructures'); // returns true
+set.add({name: 'library', valid: true}); // returns true
+set.add({name: 'library', valid: true}); // returns false since set already contains value
+```
 
-// loop through list using forEach (internally uses iterator)
-list.forEach(function(element, index) {
-    // your code here...
-});
+add collection or other set to eSet
+```javascript
+/* addAll();
+ * returns true if successful, false if error occurs
+ */
 
+// add array to set
+set.add(1); // returns true
+set.add({name: 'library', valid: true}); // returns true
+set.addAll([1, 4, {name: 'library', valid: true}, {}]); // set now contains [1, {name: 'library', valid: true}, 4, {}]
 
-// to be in control of the iteration, eList iterator object comes with useful properties that can be used to handle iteration
-var iterator = list.getIterator();
-while (iterator.hasNext()) {
-    // access the next element in list like below:
-    var item = iterator.next());
-};
-// don't forget to reset the iterator (this is done automatically when using the iterate method or forEach method)
-iterator.reset();
+// add another set object to set 
+set.add(1); // returns true
+set.add({name: 'library', valid: true}); // returns true
+var anotherSet = new eSet([1, 2, 3, 4);
+set.addAll(anotherSet); // set now contains [1, {name: 'library', valid: true}, 2, 3, 4]
 ```
-joining eLists
-```javascript
-// define another eList object
-var secondList = new eList();
-secondList.add('Second List');
-secondList.add([2, 7, 'Array', [3, 5, 7]]);
 
-/* addAll(index, newList);
- * new list is added in the specified index
- * other elements pushed further based on number of elements in the incoming list
- */
- list.addAll(2, secondList);
- 
- /* addAll(newList);
- * new list is added to the end of calling list
- */
- list.addAll(secondList);
- 
- // returns new list size when successful, -1 when error occurs
-```
-retrieving items from eList
+get size of eSet
 ```javascript
-/* get(index);
- * returns element at specified index, -1 if error occurs
+/* size();
+ * returns size of set, 0 if empty
  */
- list.get(1); // returns 'eStructures'
+set.add(5);
+set.add('eStructures');
+set.add({name: 'library', valid: true});
+set.size(); // returns 3
 ```
-modifying element in specified index
+
+check if element exists in eSet
 ```javascript
-/* set(index, newItem);
- * returns element at specified index, -1 if error occurs
+/* exists();
+ * returns true or false
  */
- list.set(1, [1, 3]); // list.get(1) now returns [1, 3]
+set.add(5);
+set.add('eStructures');
+set.add({name: 'library', valid: true});
+set.exists({name: 'library', valid: true}); // returns true
+set.exists({name: 'set', valid: true}); // returns false
 ```
-deleting item in specified index
+
+remove last element in set and return it
 ```javascript
-/* remove(index);
- * deletes item in index, subsequent items in list shift back to fill the empty space
+/* pop();
+ * removes and returns last element in set, undefined if error occurs
  */
- list.remove(1); // list.get(1) now returns {name: 'library', valid: true}
+set.add(5);
+set.add('eStructures');
+set.add({name: 'library', valid: true});
+set.pop(); // returns {name: 'library', valid: true}
 ```
-toArray
+
+remove first element in set and return it
 ```javascript
-/* toArray()
- * return list items as an Array
+/* shift();
+ * removes and returns first element in set, undefined if error occurs
  */
- list.toArray();
+set.add(5);
+set.add('eStructures');
+set.add({name: 'library', valid: true});
+set.shift(); // returns 5
+```
+
+get array version of set 
+```javascript
+/* toArray();
+ * returns array version of eSet values
+ */
+set.toArray();
+```
+
+gets union of sets || collection
+```javascript
+/* union(set || collection);
+ * returns new eSet as union of calling set and parameter collection || eSet, -1 if error occurs
+ * recurring values are ignored
+ * argument can also be an array
+ */
+var set = new eSet([5, 'eStructures', 14]);
+var anotherSet = new eSet([5, 'name', 50, 100]);
+var newSet = set.union(newSet);
+newSet.toArray(); // returns [5, 'eStructures', 14, 'name', 50, 100]
 ```
