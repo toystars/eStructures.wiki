@@ -110,6 +110,79 @@ gets union of sets || collection
  */
 var set = new eSet([5, 'eStructures', 14]);
 var anotherSet = new eSet([5, 'name', 50, 100]);
-var newSet = set.union(newSet);
+var newSet = set.union(anotherSet);
 newSet.toArray(); // returns [5, 'eStructures', 14, 'name', 50, 100]
+```
+
+gets intersection of sets || collection
+```javascript
+/* intersection(set || collection);
+ * returns new eSet as intersection of calling set and parameter collection || eSet, -1 if error occurs
+ * argument can also be an array
+ */
+var set = new eSet([5, 'eStructures', 14]);
+var anotherSet = new eSet([5, 'name', 50, 100]);
+var newSet = set.intersection(anotherSet);
+newSet.toArray(); // returns [5]
+```
+
+gets difference of sets || collection
+```javascript
+/* difference(set || collection);
+ * returns new eSet as difference of calling set and parameter collection || eSet, -1 if error occurs
+ * argument can also be an array
+ */
+var set = new eSet([5, 'eStructures', 14]);
+var anotherSet = new eSet([5, 'name', 50, 100]);
+var newSet = set.difference(anotherSet);
+newSet.toArray(); // returns ['eStructures', 14]
+```
+
+remove element from specified set index
+```javascript
+/* removeFromIndex(index);
+ * remove and returns element at specified index, undefined if error occurs
+ */
+var set = new eSet([5, 'eStructures', 14]);
+set.removeFromIndex(1); // returns 'eStructures'
+```
+
+get element from specified set index
+```javascript
+/* get(index);
+ * returns element at specified index, undefined if error occurs (set remains intact)
+ */
+var set = new eSet([5, 'eStructures', 14]);
+set.get(1); // returns 'eStructures'
+```
+
+remove element from set
+```javascript
+/* remove(element);
+ * remove element from set, false if element does not exist in set
+ */
+var set = new eSet([5, 'eStructures', 14]);
+set.remove('eStructures'); // returns 'eStructures'
+```
+
+iterate over set elements
+```javascript
+/* forEach(callBack);
+ * iterates and takes a callBack with the following params - currentElement, index and set.toArray()
+ */
+var set = new eSet([5, 'eStructures', 14]);
+set.forEach(function (element, index, collection) {
+  // your code here...
+});
+```
+
+### If set is to be used as a mathematical set, the following methods are available
+
+iterate over set elements
+```javascript
+/* isMaths();
+ * returns true or false if set contains only numbers
+ */
+var set = new eSet([5, 'eStructures', 14]);
+set.isMaths(); // returns false
 ```
