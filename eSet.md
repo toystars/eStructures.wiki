@@ -1,7 +1,7 @@
 ## eSet
 The `eSet` class represents everyday set class (no duplicating values allowed) and comes bundled with the general Set methods.
 
-create an empty eList object
+create an empty eSet object
 ```javascript
 
 // for node
