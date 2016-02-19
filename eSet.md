@@ -237,7 +237,7 @@ set.mean(); // returns 5
 get variance of set
 ```javascript
 /* variance(decimalPlace); // optional decimal digits to format return value, defaults to 2 when absent or invalid
- * returns mean of set, undefined if error occurs
+ * returns variance of set, undefined if error occurs
  */
 var set = new eSet([17, 15, 23, 7, 9, 13]);
 set.variance(2); // returns 33.2
@@ -246,7 +246,7 @@ set.variance(2); // returns 33.2
 get standard deviation of set
 ```javascript
 /* standardDeviation(decimalPlace); // optional decimal digits to format return value, defaults to 2 when absent or invalid
- * returns mean of set, undefined if error occurs
+ * returns standard deviation of set, undefined if error occurs
  */
 var set = new eSet([17, 15, 23, 7, 9, 13]);
 set.standardDeviation(2); // returns 5.76
